@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday 🎁</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#120a1f;--bg2:#2d1445;--rose:#f4b6c8;--glow:#ffe0ea;--ink:#f6e9f0;--mut:#b9a4c4;--card:rgba(255,255,255,.07);--line:rgba(244,182,200,.35);--ts:0 0 26px rgba(255,200,220,.55);--star:#fff;--bx1:#3b2350;--bx2:#24132f;--lid1:#4a2c63;--lid2:#33193f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+[data-th=light]{--bg1:#fff6f9;--bg2:#ffd6e5;--rose:#c2557a;--glow:#7a2748;--ink:#3b1a2c;--mut:#8a5a70;--card:rgba(255,255,255,.7);--line:rgba(194,85,122,.4);--ts:0 0 18px rgba(255,255,255,.9);--star:#e58aa9;--bx1:#f3a8c2;--bx2:#e48aab;--lid1:#f7bcd0;--lid2:#eda0ba}
+*,*::before,*::after{box-sizing:inherit;margin:0}
+html{height:100%}
+body{height:100%;position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg1) 70%);color:var(--ink);font-family:'Amiri','Noto Naskh Arabic',serif;transition:background .6s,color .6s}
+[lang=en] body{font-family:'Playfair Display',Georgia,serif}
+#app{position:relative;z-index:1;height:100%}
+.ctl{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);inset-inline-end:12px;z-index:20;display:flex;gap:8px}
+.ctl button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--glow);font:inherit;font-size:16px;cursor:pointer;backdrop-filter:blur(8px)}
+.st{position:fixed;width:2px;height:2px;border-radius:50%;background:var(--star);animation:tw 3s ease-in-out infinite;pointer-events:none}
+@keyframes tw{50%{opacity:.05}}
+.s{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:16px;padding:70px 20px 24px;text-align:center;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
+.s.on{opacity:1;visibility:visible}
+.eyebrow{font-size:14px;color:var(--rose)}
+[lang=en] .eyebrow{letter-spacing:.2em;text-transform:uppercase;font-size:12px}
+.t{font-size:clamp(34px,9.5vw,62px);line-height:1.35;font-weight:700;text-shadow:var(--ts)}
+[lang=en] .t{font-style:italic;font-weight:500}
+.mut{color:var(--mut);font-size:18px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--glow);font:inherit;font-size:19px;padding:10px 28px;border-radius:99px;cursor:pointer;backdrop-filter:blur(6px);transition:.4s}
+.btn:hover{box-shadow:0 0 22px var(--line);transform:translateY(-2px)}
+.hide{opacity:0;pointer-events:none}
+.row{display:flex;gap:10px}
+.b{width:clamp(62px,19vw,92px);padding:12px 4px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.b b{display:block;font-size:clamp(26px,8vw,40px)}
+.b span{font-size:14px;color:var(--mut)}
+.gb{position:relative;width:150px;height:160px;cursor:pointer;animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{translate:0 -10px}}
+.gb i{position:absolute;display:block}
+.bx{bottom:0;left:10px;right:10px;height:92px;border-radius:6px;background:linear-gradient(var(--bx1),var(--bx2));border:1px solid var(--line);transition:box-shadow .8s}
+.lid{bottom:90px;left:2px;right:2px;height:34px;border-radius:6px;background:linear-gradient(var(--lid1),var(--lid2));border:1px solid var(--line);transition:transform .9s,opacity .9s;transform-origin:left bottom}
+.bx::after,.lid::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:18px;margin-left:-9px;background:var(--rose);opacity:.85}
+.lid::before{content:"🎀";position:absolute;top:-34px;left:50%;transform:translateX(-50%);font-size:42px;z-index:1}
+.gb.open .lid{transform:translateY(-80px) rotate(-24deg);opacity:0}
+.gb.open .bx{box-shadow:0 0 70px 24px rgba(255,160,200,.6)}
+.fx,.hf{position:fixed;z-index:9;pointer-events:none;font-size:22px}
+.fx{animation:fx 2s ease-out forwards}
+@keyframes fx{to{transform:translate(var(--x),var(--y)) rotate(40deg);opacity:0}}
+.hf{z-index:0;bottom:-30px;opacity:.35;animation:up 9s linear forwards}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.card{width:min(92vw,560px);min-height:250px;padding:24px 26px;border-radius:18px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px);text-align:start;font-size:clamp(17px,4.6vw,21px);line-height:2;cursor:pointer}
+.card p+p{margin-top:10px}
+.cur::after{content:"|";color:var(--rose);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:min(94vw,620px)}
+@media(max-width:520px){.pg{grid-template-columns:repeat(2,1fr)}}
+.pol{background:#fbf7f4;padding:7px 7px 24px;border-radius:3px;box-shadow:0 8px 20px #0006;transform:rotate(var(--r));animation:drop .8s both cubic-bezier(.3,1.4,.5,1)}
+@keyframes drop{from{opacity:0;transform:translateY(-70px) rotate(0)}}
+.ph{aspect-ratio:3/4;background:linear-gradient(135deg,#c98bb0,#8b4a78);display:grid;place-items:center;font-size:30px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.vf{width:min(92vw,640px);aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000;display:grid;place-items:center;box-shadow:0 0 50px var(--line)}
+.vf video{width:100%;height:100%;object-fit:contain}
+.vph{display:grid;gap:6px;justify-items:center;color:#d9c3e0}
+.vph b{font-size:46px;color:var(--rose)}
+.heart{font-size:30px;animation:hb 1.4s ease-in-out infinite}
+@keyframes hb{50%{transform:scale(1.25)}}
+#fs{opacity:0;transition:opacity 1.5s;line-height:2}
+#fs.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="ctl">
+ <button id="mu" class="hide" onclick="toggleMusic()" aria-label="music">🎵</button>
+ <button onclick="setTheme()" id="thb" aria-label="theme">☀️</button>
+ <button onclick="setLang()" id="lgb" aria-label="language">EN</button>
+</div>
+<div id="app">
+ <section class="s on" id="count">
+  <small class="eyebrow" data-k="eb1"></small>
+  <h1 class="t" data-k="h1"></h1>
+  <p class="mut" id="sub" data-k="sub"></p>
+  <div class="row" id="cd"></div>
+  <button class="btn" data-k="open" onclick="startGift()"></button>
+ </section>
+ <section class="s" id="gift">
+  <small class="eyebrow" data-k="eb2"></small>
+  <div class="gb" id="gb" onclick="openGift()"><i class="lid"></i><i class="bx"></i></div>
+  <p class="mut" data-k="tap"></p>
+ </section>
+ <section class="s" id="letter">
+  <h2 class="t" id="lh"></h2>
+  <div class="card" id="lt" onclick="skip=true"></div>
+  <button class="btn hide" id="n1" data-k="next" onclick="go('pics')"></button>
+ </section>
+ <section class="s" id="pics">
+  <h2 class="t" data-k="pics"></h2>
+  <div class="pg" id="pg"></div>
+  <button class="btn" data-k="vidb" onclick="go('vid')"></button>
+ </section>
+ <section class="s" id="vid">
+  <h2 class="t" data-k="vt"></h2>
+  <small class="eyebrow" data-k="veb"></small>
+  <div class="vf" id="vd"></div>
+  <button class="btn" data-k="wb" onclick="go('wish')"></button>
+ </section>
+ <section class="s" id="wish">
+  <div class="card" style="text-align:center;cursor:default">
+   <h2 class="t" style="font-size:32px" data-k="wt"></h2>
+   <p id="wtxt" style="margin:14px 0"></p>
+   <div class="heart">💗</div>
+  </div>
+  <button class="btn" data-k="last" onclick="go('end')"></button>
+ </section>
+ <section class="s" id="end">
+  <h2 class="t" id="fh"></h2>
+  <p class="mut" id="fs"></p>
+  <button class="btn hide" id="rp" data-k="rp" onclick="go('count')"></button>
+ </section>
+</div>
+<audio id="au" loop></audio>
+<script>
+/* ✏️ ================= عدّلي هنا / EDIT HERE ================= */
+const CONFIG={
+ name:{ar:"روان",en:"rawan"},          // اسم صاحبة العيد  /  her name
+ from:{ar:"شهد",en:"shahd"},          // اسمك  /  your name
+ date:"2027-01-01T00:00:00",  // تاريخ ميلادها  /  her birthday
+ photos:["pictures/1.jpeg","pictures/2.jpeg","pictures/3.jpeg","pictures/4.jpeg","pictures/5.jpeg","pictures/6.jpeg","pictures/7.jpeg","pictures/8.jpeg"],
+ video:"video.mp4",
+ music:"",                    // مثال: "song.mp3"  (اختياري)
+ ar:{
+  letter:[
+   "كل عام وأنتِ أجمل ما في أيامي. اليوم يوم مميز جدًا، لأنه اليوم الذي جاءت فيه إلى الدنيا أغلى إنسانة على قلبي.",
+   "شكرًا لأنكِ دائمًا بجانبي، ولأنكِ تجعلين أيامي أجمل، ولأنكِ سبب ابتسامتي كل يوم.",
+   "أتمنى أن تكون هذه السنة مليئة بالفرح، وأن تتحقق أحلامكِ واحدًا تلو الآخر.",
+   "أحبكِ اليوم، وغدًا، ودائمًا."],
+  wishes:"أتمنى لكِ السعادة والصحة والنجاح وبركات لا تنتهي في هذا الفصل الجديد من حياتكِ. أتمنى أن تتحقق كل أحلامكِ، وأن تمتلئ أيامكِ بالفرح، وأن يسكن قلبكِ السلام. شكرًا لأنكِ جزء رائع من حياتي، وأتمنى أن تبقى ابتسامتكِ مضيئة دائمًا.",
+  ending:"بكل حبي",
+  endLines:["شكرًا لأنكِ جزء من حياتي","أتمنى أن تجعل هذه الهدية الصغيرة يومكِ أجمل","للأبد لكِ 💗"]},
+ en:{
+  letter:[
+   "Today is so special, because it’s the day the most precious person to my heart came into this world.",
+   "Thank you for always being by my side, for making my days brighter, and for being the reason I smile every day.",
+   "I hope this year is full of joy and that your dreams come true, one by one.",
+   "I love you today, tomorrow, and always."],
+  wishes:"I wish you happiness, health, success, and endless blessings in this new chapter of your life. May all your dreams come true, your days be filled with joy, and your heart always find peace. Thank you for being such a wonderful part of my life. May your smile keep shining.",
+  ending:"With All My Love",
+  endLines:["Thank you for being part of my life","I hope this little gift makes your day even more beautiful","Forever yours 💗"]}
+};
+const UI={
+ ar:{eb1:"✦ العدّ التنازلي ✦",h1:"يومكِ المميز<br>قادم",sub:"شيء جميل ينتظركِ 💗",now:"اليوم هو يومكِ المميز 🎉",open:"افتحي الهدية 🎁",eb2:"✦ هناك شيء لكِ ✦",tap:"اضغطي على الهدية لفتحها",next:"التالي ←",pics:"ذكرياتنا",vidb:"شاهدي الفيديو ▶",vt:"لحظة لكِ",veb:"✦ رسالة فيديو خاصة ✦",vph:"ضعي الفيديو هنا",wb:"أمنيات عيد الميلاد ←",wt:"أمنيات عيد الميلاد",last:"شيء أخير ✦",rp:"↻ إعادة من البداية",hb:"عيد ميلاد سعيد",ya:" يا ",u:["يوم","ساعة","دقيقة","ثانية"],loc:"ar-EG"},
+ en:{eb1:"Counting down",h1:"Her Special Day<br>is Coming",sub:"Something beautiful is waiting for you 💗",now:"Today is your special day 🎉",open:"Open Your Gift 🎁",eb2:"There’s something for you",tap:"Tap the gift to open it",next:"Next →",pics:"Our Memories",vidb:"Watch Video ▶",vt:"A Moment For You",veb:"a special video message",vph:"Put your video here",wb:"Birthday Wishes →",wt:"Birthday Wishes",last:"One More Thing ✦",rp:"↻ Replay from start",hb:"Happy Birthday",ya:", ",u:["Days","Hours","Minutes","Seconds"],loc:"en-US"}
+};
+const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms)),S={};
+let lang="ar",cur="count",skip=false,run=0;
+const L=()=>CONFIG[lang],U=()=>UI[lang];
+async function typeInto(el,t,id,d=42){for(const ch of t){if(id!==run)return;el.textContent+=ch;if(!skip)await sleep(d)}}
+function go(id){document.querySelector('.s.on').classList.remove('on');$(id).classList.add('on');cur=id;run++;skip=false;S[id]&&S[id]()}
+function burst(n=40){for(let i=0;i<n;i++){const h=document.createElement('span');h.className='fx';h.textContent=['💗','✨','🌸','💜'][i%4];h.style.cssText=`left:50%;top:50%;--x:${(Math.random()-.5)*110}vw;--y:${-15-Math.random()*70}vh;animation-duration:${1.6+Math.random()*1.6}s`;document.body.append(h);setTimeout(()=>h.remove(),3400)}}
+function startGift(){if(CONFIG.music)$('au').play().catch(()=>{});go('gift')}
+function openGift(){const g=$('gb');if(g.classList.contains('open'))return;g.classList.add('open');burst();setTimeout(()=>go('letter'),1800)}
+function toggleMusic(){const a=$('au');a.paused?a.play():a.pause()}
+S.gift=()=>$('gb').classList.remove('open');
+S.letter=async()=>{const id=++run,c=$('lt');c.innerHTML='';$('n1').classList.add('hide');
+ for(const t of L().letter){const p=document.createElement('p');p.className='cur';c.append(p);await typeInto(p,t,id);if(id!==run)return;p.classList.remove('cur');await sleep(skip?0:350)}
+ $('n1').classList.remove('hide')};
+S.pics=()=>{const g=$('pg');g.innerHTML='';for(let i=0;i<8;i++){const u=CONFIG.photos[i],d=document.createElement('div');d.className='pol';d.style.cssText=`--r:${(Math.random()*12-6).toFixed(1)}deg;animation-delay:${i*.15}s`;d.innerHTML=`<div class="ph">${u?`<img src="${u}" alt="">`:'💗'}</div>`;g.append(d)}};
+S.vid=()=>{$('vd').innerHTML=CONFIG.video?`<video src="${CONFIG.video}" controls playsinline></video>`:`<div class="vph"><b>▶</b><span>${U().vph}</span></div>`};
+S.end=async()=>{const id=++run,h=$('fh');h.textContent='';$('fs').classList.remove('show');$('rp').classList.add('hide');
+ await typeInto(h,L().ending,id,110);if(id!==run)return;burst(30);$('fs').classList.add('show');await sleep(2200);if(id===run)$('rp').classList.remove('hide')};
+function apply(){
+ const d=document.documentElement;d.lang=lang;d.dir=lang=='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-k]').forEach(e=>{if(e.id!=='sub'||!$('sub').dataset.n)e.innerHTML=U()[e.dataset.k]});
+ $('lh').textContent=U().hb+(L().name||CONFIG.name[lang]?U().ya+CONFIG.name[lang]:'');
+ $('wtxt').textContent=L().wishes;
+ $('fs').innerHTML=L().endLines.join('<br>')+(CONFIG.from[lang]?'<br>— '+CONFIG.from[lang]:'');
+ $('cd').innerHTML=U().u.map(l=>`<div class="b"><b>0</b><span>${l}</span></div>`).join('');
+ $('lgb').textContent=lang=='ar'?'EN':'ع';tick();
+ if(['letter','pics','vid','end'].includes(cur))S[cur]();
+}
+function setLang(){lang=lang=='ar'?'en':'ar';apply()}
+function setTheme(){const d=document.body.parentElement,l=d.dataset.th=='light';d.dataset.th=l?'dark':'light';$('thb').textContent=l?'☀️':'🌙'}
+function tick(){const t=Math.max(0,new Date(CONFIG.date)-Date.now()),v=[t/864e5,t/36e5%24,t/6e4%60,t/1e3%60];
+ document.querySelectorAll('#cd b').forEach((e,i)=>e.textContent=Math.floor(v[i]).toLocaleString(U().loc,{minimumIntegerDigits:2}));
+ if(!t){$('sub').dataset.n=1;$('sub').innerHTML=U().now}else delete $('sub').dataset.n}
+/* تشغيل */
+if(matchMedia('(prefers-color-scheme: light)').matches){document.documentElement.dataset.th='light';$('thb').textContent='🌙'}
+if(CONFIG.music){$('au').src=CONFIG.music;$('mu').classList.remove('hide')}
+apply();setInterval(tick,1000);
+for(let i=0;i<70;i++){const s=document.createElement('i');s.className='st';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*4}s;opacity:${.2+Math.random()*.6}`;document.body.prepend(s)}
+setInterval(()=>{const h=document.createElement('span');h.className='hf';h.textContent='💗';h.style.left=Math.random()*100+'%';document.body.append(h);setTimeout(()=>h.remove(),9000)},1600);
+</script>
+</body>
+</html>
